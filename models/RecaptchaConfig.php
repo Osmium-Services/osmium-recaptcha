@@ -23,8 +23,9 @@ class RecaptchaConfig
 
     public static function get(): \stdClass
     {
-        $configLoaded = self::$config !== null;
-        if ($configLoaded) return self::$config;
+        $cachedConfig = self::$config;
+        $configLoaded = $cachedConfig !== null;
+        if ($configLoaded) return $cachedConfig;
 
         $configFile = self::$configPath;
 
