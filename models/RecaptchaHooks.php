@@ -14,7 +14,7 @@ class RecaptchaHooks
      * form.verify: true when Google scored the visitor as human enough, false when it did not or sent no token, null
      * when this service is off or Google could not be asked (the form then relies on its own checks).
      *
-     * @param array{form: string, post: array, dataSource: object} $payload
+     * @param array<string, mixed> $payload
      */
     public static function verify(array $payload): ?bool
     {
