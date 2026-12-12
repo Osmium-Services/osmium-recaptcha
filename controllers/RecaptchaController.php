@@ -17,17 +17,6 @@ use Osmium\Services\Recaptcha\Models\RecaptchaConfig;
 class RecaptchaController extends AdminController
 {
     private const CONFIG_FILE_PATH = 'app/config/services/recaptcha.json.php';
-    private const DEFAULT_CONFIG = <<<'JSON'
-        <?php exit(); ?>
-        {
-            "recaptcha": {
-                "enabled": false,
-                "siteKey": "",
-                "secretKey": "",
-                "scoreThreshold": 0.5
-            }
-        }
-        JSON;
 
     public function index(): void
     {
