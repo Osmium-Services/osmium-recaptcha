@@ -18,10 +18,10 @@ class RecaptchaConfig
 {
     private const SITEVERIFY_URL = 'https://www.google.com/recaptcha/api/siteverify';
 
-    private static ?object $config = null;
+    private static ?\stdClass $config = null;
     private static string $configPath = 'app/config/services/recaptcha.json.php';
 
-    public static function get(): object
+    public static function get(): \stdClass
     {
         $configLoaded = self::$config !== null;
         if ($configLoaded) return self::$config;
@@ -34,7 +34,7 @@ class RecaptchaConfig
             return self::$config;
         }
 
-        $content = \file_get_contents($configFile);
+        $content = \file_get_contents($configFile) ?: '';
         $jsonStart = \strpos(haystack: $content, needle: '{');
 
         $noJsonFound = $jsonStart === false;
@@ -113,7 +113,7 @@ class RecaptchaConfig
         return \is_array($decoded) ? $decoded : null;
     }
 
-    private static function defaults(): object
+    private static function defaults(): \stdClass
     {
         return (object) [
             'enabled' => false,
